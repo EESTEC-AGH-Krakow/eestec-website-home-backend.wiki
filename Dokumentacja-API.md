@@ -7,6 +7,15 @@ Ta sekcja pozostaje statyczna cały rok więc najłatwiej ją zhardkodować
 - mail ogólny do zarządu zarzad@eestec.pl
 - mail dla firm i innej współpracy wspolpraca@eestec.pl
 
+## Sekcja dołącz od nas 
+statyczny content z prostym przełącznikiem -> oddelegowane do frontendu 
+
+## Informacje o możliwościach oraz sekcja 'O nas' 
+te sekcje też są statyczne więc najłatwiej zahardkodować 
+
+## Odnośniki do Social Mediów 
+statyczny content, hardkodujemy
+
 ## Zmieniająca się informacja
 
 ### Sentencja
@@ -14,39 +23,88 @@ Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=17
 
 Dostajesz JSON zawierający 1 elementową listę z postem z sentencją
 * Pole "title" -> Pole "rendered" -> tytuł sentencji 
-* Pole "excerpt" -> Pole "rendered" -> treść sentencji
+* Pole "content" -> Pole "rendered" -> treść sentencji
 
 ### Przedstawienie teamów całorocznych 
 Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=18
 
 Dostajesz JSON zawierający 3 (może być 4 jak dodamy LITE) elementową listę z postami o każdym teamie
 * Pole "title" -> Pole "rendered" -> tytuł opisujący team 
-* Pole "excerpt" -> Pole "rendered" -> treść postu o teamie 
+* Pole "content" -> Pole "rendered" -> treść postu o teamie 
 
-Przedstawienie Zarządu - ID = **19** - Post o zarządzie
+### Przedstawienie Zarządu 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=19
 
-Przedstawienie Osoby - ID = **20** - Posty o istekerach, może ich być więcej, po stronie frontu do ustalenia jak to wyświetlać 
+Dostajesz JSON zawierający 1 elementową listę z postem o Zarządzie
+* Pole "title" -> Pole "rendered" -> tytuł opisujący Zarząd (np. rok kadencji)
+* Pole "content" -> Pole "rendered" -> treść postu o Zarządzie 
 
-Przedstawienie teamu lokalnego lub międzynarodowego - ID = **22** - Posty o teamach, może ich być więcej, po stronie frontu do ustalenia jak to wyświetlać 
+### Przedstawienie Osoby 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=20
 
-Przedstawienie Komitetu - ID = **23** - Posty o komitetach, może ich być więcej, po stronie frontu do ustalenia jak wyświetlać
+Dostajesz JSON zawierający n elementową listę z postami o członkach
+* Pole "title" -> Pole "rendered" -> tytuł np. Imię i Nazwisko członka z pozycją
+* Pole "content" -> Pole "rendered" -> treść postu o członku   
 
-Informacje o możliwościach oraz sekcja 'O nas' - te sekcje też są statyczne więc najłatwiej zahardkodować 
+Pobieranie konkretnej osoby i zmienianie oddelegowane na frontend
 
-Projekty - Wszystkie projekty będą miały kategorię 'projekt' o ID = **24** Na ten moment nie ma możliwości rozróżniania projektów
+### Przedstawienie teamu lokalnego lub międzynarodowego 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=22
 
-Sekcja dołącz od nas - statyczny content z prostym przełącznikiem -> oddelegowane do frontendu 
+Dostajesz JSON zawierający n elementową listę z postami o teamach
+* Pole "title" -> Pole "rendered" -> tytuł np. nazwa teamu 
+* Pole "content" -> Pole "rendered" -> treść postu o teamie    
 
-Aktualności - ID = **25** - zbiór wszystkich aktualności, sortowanie po dacie 
+Pobieranie konkretnego teamu i zmienianie oddelegowane na frontend
 
-Blog Podróżniczy - ID = **27** - zbiór wszystkich postów z bloga podróżniczego, sortowanie po dacie 
+### Przedstawienie Komitetu 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=23
 
-Loga Partnerów - posty z obrazkiem do wyciągnięcia z kontentu posta, ID=**3** 
+Dostajesz JSON zawierający n elementową listę z komitetami 
+* Pole "title" -> Pole "rendered" -> tytuł np. nazwa komitetu 
+* Pole "content" -> Pole "rendered" -> treść postu o komitecie    
 
-Odnośniki do Social Mediów - statyczny content, hardkodujemy
+Pobieranie konkretnego komitetu i zmienianie oddelegowane na frontend
 
-## Media - zdjęcia będą do pobierania po prefixie przy użyciu atrybutu search. Będzie potrzeba dogadać konkretne prefixy do rzeczy które będzie chciecie wrzucać. Generalnie request wygląda tak: https://dev.wp.eestec.pl/?rest_route=/wp/v2/media&search=cos
+## Projekty 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=24
 
+Dostajesz JSON zawierający n elementową listę z komitetami 
+* Pole "title" -> Pole "rendered" -> tytuł np. nazwa projektu
+* Pole "content" -> Pole "rendered" -> treść postu o projekcie    
+
+Na ten moment nie ma możliwości rozróżniania projektów
+
+## Aktualności
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=25
+
+Dostajesz JSON zawierający n elementową listę z postami 
+* Pole "title" -> Pole "rendered" -> tytuł np. nazwa posta
+* Pole "content" -> Pole "rendered" -> treść postu
+* Pole "date" -> data używana do sortowania    
+
+## Blog Podróżniczy 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=27
+
+Dostajesz JSON zawierający n elementową listę z postami do bloga
+* Pole "title" -> Pole "rendered" -> tytuł np. nazwa posta do bloga
+* Pole "content" -> Pole "rendered" -> treść postu
+* Pole "date" -> data używana do sortowania    
+
+## Loga Partnerów - 
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=3
+
+Dostajesz JSON zawierający n elementową listę z z postami w których są zdjęcia partnerów 
+* Pole "title" -> Pole "rendered" -> tytuł np. nazwa partnera 
+* Pole "content" -> Pole "rendered" -> htmlowy argument <img src ... np. <img src=\"https://dev.wp.eestec.pl/wp-content/uploads/2020/08/1200px-Adobe_XD_CC_icon.svg_-1024x998.png\" ... >
+
+## Media  
+Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/media&search=cos
+
+Gdzie po search= wysyłasz prefix do zdjęć. Prefixy trzeba będzie się umawiać jakie powinny być. 
+
+Dostajesz JSON zawierający n elementową listę ze zdjęciami 
+* Pole "guid" -> Pole "rendered" -> link do zdjęcia
 
 
 
