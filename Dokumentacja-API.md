@@ -9,10 +9,15 @@ Zmieniająca się informacja -> Post z odpowiednią kategorią.
 ## ID kategorii można uzyskać poprzez zapytanie GET **https://dev.wp.eestec.pl/?rest_route=/wp/v2/categories&slug=cos** gdzie coś to nazwa kategorii którą chcecie wyszukać np. loga_partnerów 
 
 Sentencja - ID = **17** 
+
 Przedstawienie teamów całorocznych - ID = **18** - 3 posty o każdym z teamów (można dodać LITE) 
+
 Przedstawienie Zarządu - ID = **19** - Post o zarządzie
+
 Przedstawienie Osoby - ID = **20** - Posty o istekerach, może ich być więcej, po stronie frontu do ustalenia jak to wyświetlać 
+
 Przedstawienie teamu lokalnego lub międzynarodowego - ID = **22** - Posty o teamach, może ich być więcej, po stronie frontu do ustalenia jak to wyświetlać 
+
 Przedstawienie Komitetu - ID = **23** - Posty o komitetach, może ich być więcej, po stronie frontu do ustalenia jak wyświetlać
 
 Informacje o możliwościach oraz sekcja 'O nas' - te sekcje też są statyczne więc najłatwiej zahardkodować 
