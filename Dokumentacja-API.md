@@ -1,6 +1,11 @@
 ## Dostęp do postów poprzez request GET do API - **https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=X** gdzie X to numer kategorii opisane niżej 
 ## ID kategorii można uzyskać poprzez zapytanie GET **https://dev.wp.eestec.pl/?rest_route=/wp/v2/categories&slug=cos** gdzie coś to nazwa kategorii którą chcecie wyszukać np. loga_partnerów 
-## Do zapytania można dodać argumenty page i per_page aby ograniczyć liczbę postów pobieranych (szczególnie może być przydatne przy aktualnościach i blogu) np. https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=18&page=2&per_page=1
+
+## Do zapytania można dodać argumenty page i per_page aby ograniczyć liczbę postów pobieranych (szczególnie może być przydatne przy aktualnościach i blogu) np. https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=18&page=2&per_page=1 
+
+Dodatkowo w `response` otrzymujemy dwa headery informujące o maksymalnej liczbie rekordów i stron
+- `x-wp-total` - maksymalna ilość rekordów
+- `x-wp-totalpages` - maksymalna ilość stron
 
 ## Kontakt -> hardcoding
 Ta sekcja pozostaje statyczna cały rok więc najłatwiej ją zhardkodować 
@@ -67,29 +72,44 @@ Dostajesz JSON zawierający n elementową listę z komitetami
 Pobieranie konkretnego komitetu i zmienianie oddelegowane na frontend
 
 ## Projekty 
-Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=24
+W zależności od języka szukasz po `projekty` lub `projects`
 
-Dostajesz JSON zawierający n elementową listę z komitetami 
-* Pole "title" -> Pole "rendered" -> tytuł np. nazwa projektu
-* Pole "content" -> Pole "rendered" -> treść postu o projekcie    
+`GET` https://dev.wp.eestec.pl/?rest_route=/wp/v2/categories?slug=projekty
+> Dostajesz JSON'a zawierającego `1` elementową listę z szczegółami kategorii
+> * Pole `id` -> prześlij wartość do poniższego zapytania
+
+`GET` https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts?categories={your_category_id}
+> Dostajesz JSON zawierający `n` elementową listę z postami 
+> * Pole `title` -> Pole `rendered` -> tytuł np. nazwa posta
+> * Pole `content` -> Pole `rendered` -> treść postu
 
 Na ten moment nie ma możliwości rozróżniania projektów
 
 ## Aktualności
-Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=25
+W zależności od języka szukasz po `aktualnosci` lub `news`
 
-Dostajesz JSON zawierający n elementową listę z postami 
-* Pole "title" -> Pole "rendered" -> tytuł np. nazwa posta
-* Pole "content" -> Pole "rendered" -> treść postu
-* Pole "date" -> data używana do sortowania    
+`GET` https://dev.wp.eestec.pl/?rest_route=/wp/v2/categories?slug=aktualnosci
+> Dostajesz JSON'a zawierającego `1` elementową listę z szczegółami kategorii
+> * Pole `id` -> prześlij wartość do poniższego zapytania
+
+`GET` https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts?categories={your_category_id}
+> Dostajesz JSON zawierający `n` elementową listę z postami 
+> * Pole `title` -> Pole `rendered` -> tytuł np. nazwa posta
+> * Pole `content` -> Pole `rendered` -> treść postu
+> * Pole `date` -> data używana do sortowania    
 
 ## Blog Podróżniczy 
-Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=27
+W zależności od języka szukasz po `blog-podrozniczy` lub `trip-blog`
 
-Dostajesz JSON zawierający n elementową listę z postami do bloga
-* Pole "title" -> Pole "rendered" -> tytuł np. nazwa posta do bloga
-* Pole "content" -> Pole "rendered" -> treść postu
-* Pole "date" -> data używana do sortowania    
+`GET` https://dev.wp.eestec.pl/?rest_route=/wp/v2/categories?slug=blog-podrozniczy
+> Dostajesz JSON'a zawierającego `1` elementową listę z szczegółami kategorii
+> * Pole `id` -> prześlij wartość do poniższego zapytania
+
+`GET` https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts?categories={your_category_id}
+> Dostajesz JSON zawierający `n` elementową listę z postami 
+> * Pole `title` -> Pole `rendered` -> tytuł np. nazwa posta
+> * Pole `content` -> Pole `rendered` -> treść postu
+> * Pole `date` -> data używana do sortowania    
 
 ## Loga Partnerów - 
 Wysyłasz GET https://dev.wp.eestec.pl/?rest_route=/wp/v2/posts&categories=3
